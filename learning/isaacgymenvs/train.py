@@ -91,28 +91,13 @@ def launch_rlg_hydra(cfg: DictConfig):
     from isaacgymenvs.utils.wandb_utils import WandbAlgoObserver
     from rl_games.common import env_configurations, vecenv
     from rl_games.torch_runner import Runner
-    from rl_games.algos_torch import model_builder, torch_ext
+    from rl_games.algos_torch import model_builder
     from isaacgymenvs.learning import amp_continuous
     from isaacgymenvs.learning import amp_players
     from isaacgymenvs.learning import amp_models
     from isaacgymenvs.learning import amp_network_builder
     import isaacgymenvs
 
-    # Checkpoints saved from a torch.compile'd model (newer PyTorch / rl_games,
-    # e.g. the policies trained on the other machine with PyTorch 2.4.1) name
-    # every weight '_orig_mod.<name>'. The uncompiled model here expects
-    # '<name>', so the prefix is removed when loading; the weights are unchanged.
-    _load_checkpoint = torch_ext.load_checkpoint
-
-    def load_checkpoint_strip_compile_prefix(filename):
-        state = _load_checkpoint(filename)
-        model = state.get('model') if isinstance(state, dict) else None
-        if model and any(k.startswith('_orig_mod.') for k in model):
-            state['model'] = {k.replace('_orig_mod.', '', 1): v for k, v in model.items()}
-            print("=> removed the '_orig_mod.' prefix (torch.compile) from the model weights")
-        return state
-
-    torch_ext.load_checkpoint = load_checkpoint_strip_compile_prefix
 
     time_str = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     run_name = f"{cfg.wandb_name}_{time_str}"
