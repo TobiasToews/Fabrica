@@ -1,0 +1,159 @@
+% Draft of the system overview figure, built like Fabrica's Fig. 2.
+% Standalone; to use it in the thesis, copy the tikzpicture into a
+% figure environment. The colours below are placeholders: \providecolor
+% keeps the thesis' own TUM colours if they are already defined.
+%
+% Images:
+%   fabrica_crops/*.png  cut 1:1 from paper.pdf, Fig. 2 (600 dpi);
+%                        cite as "adapted from Tian et al."
+%   own/*.png            own material (gamepad parts, pickup template,
+%                        Blender render)
+%   TODO boxes           still missing (real-robot photos, own data)
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+\providecolor{TUMBlue}{HTML}{0065BD}
+\providecolor{TUMBlueLighter}{HTML}{98C6EA}
+\providecolor{TUMGrayDark}{HTML}{333333}
+\providecolor{TUMExtRed}{HTML}{C4071B}
+\definecolor{PanelGray}{HTML}{ECECEC}
+\definecolor{AreaBlue}{HTML}{ACB8C9}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    panel/.style={fill=PanelGray, rounded corners=8pt, draw=none},
+    title/.style={font=\sffamily\small\bfseries, anchor=north west},
+    lab/.style={font=\sffamily\scriptsize\bfseries, align=center,
+        anchor=north},
+    sec/.style={font=\sffamily\scriptsize, text=TUMGrayDark},
+    ourlab/.style={lab, text=TUMBlue},
+    tag/.style={font=\sffamily\tiny\bfseries, text=white, fill=TUMBlue,
+        rounded corners=1.5pt, inner sep=1.5pt},
+    tagchg/.style={tag, fill=TUMBlueLighter, text=TUMGrayDark},
+    big/.style={-{Triangle[length=3.2mm, width=5.5mm]},
+        line width=2.6mm, draw=gray!65},
+    loop/.style={-{Stealth[length=1.8mm]}, draw=TUMExtRed, thick,
+        dashed},
+    todo/.style={draw=TUMExtRed, dashed, fill=white, align=center,
+        font=\sffamily\tiny, text=TUMExtRed, rounded corners=2pt},
+  ]
+
+  % ---------------------------------------------------------------
+  % panels
+  \fill[panel] (0,0) rectangle (2.9,8.4);
+  \fill[panel] (3.6,0) rectangle (12.3,8.4);
+  \fill[panel] (13.0,5.9) rectangle (17.8,8.4);
+  \fill[panel] (13.0,3.05) rectangle (17.8,5.4);
+  \fill[panel] (13.0,0) rectangle (17.8,2.55);
+
+  \node[title] at (0.15,8.3) {Input};
+  \node[title] at (3.75,8.3) {Planning (Sec.~X)};
+  \node[title] at (13.15,8.3) {Policy Learning (Sec.~Y)};
+  \node[title] at (13.15,5.3) {Real Robot Execution};
+  \node[title, text=TUMBlue] at (13.15,2.45)
+    {Robot Learning Data Generation};
+
+  % ---------------------------------------------------------------
+  % input
+  \node (meshes) at (1.45,6.65)
+    {\includegraphics[width=1.2cm]{own/part_meshes_gamepad.png}};
+  \node[lab] at (1.45,5.75) {Part Meshes};
+
+  \node (hw) at (1.45,4.25)
+    {\includegraphics[height=1.35cm]{fabrica_crops/robot_hardware.png}};
+  \node[lab] at (1.45,3.5) {Robot Hardware};
+  \node[sec, text=TUMBlue, anchor=north] at (1.45,3.18)
+    {one arm + human};
+
+  % workcell: one robot, parts lie flat in the pickup area
+  \node[circle, draw=TUMGrayDark, fill=white, inner sep=1pt,
+        font=\sffamily\tiny\bfseries] at (0.45,2.15) {R};
+  \node[draw=none, fill=AreaBlue, minimum width=1.45cm,
+        minimum height=0.45cm, align=center, font=\sffamily\tiny]
+    at (1.55,2.15) {Pickup Area\\(table)};
+  \node[draw=none, fill=TUMBlueLighter!70, minimum width=2.3cm,
+        minimum height=0.55cm, font=\sffamily\tiny]
+    at (1.45,1.45) {Assembly Area};
+  \node[lab] at (1.45,0.95) {Workcell Configs};
+
+  % ---------------------------------------------------------------
+  % planning, top row: 1:1 from Fabrica
+  \node (p1) at (5.0,6.75)
+    {\includegraphics[height=2.05cm]{fabrica_crops/precedence.png}};
+  \node[lab] at (5.0,5.6) {1. Precedence\\Planning};
+  \node[sec, anchor=north] at (5.0,5.0) {(Sec.~X.1)};
+
+  \node (p2) at (7.75,6.75)
+    {\includegraphics[height=1.95cm]{fabrica_crops/grasp_filtering.png}};
+  \node[lab] at (7.75,5.6) {2. Grasp\\Filtering};
+  \node[sec, anchor=north] at (7.75,5.0) {(Sec.~X.2)};
+
+  \node (p3) at (10.75,6.75)
+    {\includegraphics[height=2.05cm]{fabrica_crops/seq_grasp_opt.png}};
+  \node[lab] at (10.75,5.6) {3. Sequence-Grasp\\Optimization};
+  \node[sec, anchor=north] at (10.75,5.0) {(Sec.~X.3)};
+
+  % planning, bottom row: ours
+  \node[draw=TUMBlue, thick, inner sep=1pt] (p4) at (5.6,2.75)
+    {\includegraphics[height=2.35cm]{own/pickup_template_crop.png}};
+  \node[tag, anchor=north east] at (p4.north east) {new};
+  \node[ourlab] at (5.6,1.35) {4. Pickup Layout};
+  \node[sec, anchor=north] at (5.6,1.05) {(Sec.~X.4)};
+
+  \node[inner sep=0pt] (p5) at (9.75,2.8)
+    {\includegraphics[height=2.6cm]{own/motion_planning.png}};
+  \node[tagchg, anchor=north east] at (p5.north east) {changed};
+  \node[ourlab] at (9.75,1.35) {5. Strict Motion Planning};
+  \node[sec, anchor=north] at (9.75,1.05) {(Sec.~X.5)};
+
+  % failure loop: the failing stage names the cause
+  \draw[loop] (p5.west) ++(0,0.5) -- node[above, font=\sffamily\tiny,
+      text=TUMExtRed] {spot} ($(p4.east)+(0,0.5)$);
+  \draw[loop] (10.75,4.15) -- node[right, font=\sffamily\tiny,
+      text=TUMExtRed, align=left] {grasp: drop it,\\next sequence}
+      (10.75,4.62);
+
+  % ---------------------------------------------------------------
+  % policy learning: 1:1 from Fabrica
+  \node at (15.4,6.85)
+    {\includegraphics[height=1.8cm]{fabrica_crops/policy_learning.png}};
+
+  % real robot: R3 photos still missing
+  \foreach \x/\y/\t in {14.25/4.45/pick from template,
+                        16.55/4.45/insert,
+                        14.25/3.6/human holds part 3,
+                        16.55/3.6/finished gamepad} {
+    \node[todo, minimum width=2.15cm, minimum height=0.72cm]
+      at (\x,\y) {TODO R3 photo:\\\t};
+  }
+
+  % data generation
+  \node[todo, minimum width=1.3cm, minimum height=0.9cm] (cam)
+    at (13.85,1.45) {TODO\\camera\\frame};
+  \node[draw=TUMGrayDark, fill=white, rounded corners=2pt,
+        minimum width=1.3cm, minimum height=0.9cm, align=center,
+        font=\sffamily\tiny] (st) at (15.35,1.45)
+    {robot state\\+ action\\(joints, gripper)};
+  \node[draw=TUMGrayDark, fill=white, rounded corners=2pt,
+        minimum width=1.3cm, minimum height=0.9cm, align=center,
+        font=\sffamily\tiny] (ep) at (16.9,1.45)
+    {LeRobot\\episodes};
+  \draw[-{Stealth[length=1.5mm]}, TUMGrayDark] (st) -- (ep);
+  \node[draw=gray, dashed, text=gray, rounded corners=2pt,
+        font=\sffamily\tiny, minimum width=3.0cm] (vla) at (15.9,0.45)
+    {VLA training (future work)};
+  \draw[-{Stealth[length=1.5mm]}, gray, dashed] (ep.south) -- (ep.south |- vla.north);
+
+  % ---------------------------------------------------------------
+  % big arrows between panels
+  \draw[big] (2.95,4.2) -- (3.55,4.2);
+  \draw[big] (12.35,7.0) -- (12.95,7.0);
+  \draw[big] (12.35,4.2) -- (12.95,4.2);
+  \draw[big] (15.4,5.85) -- (15.4,5.45);
+  \draw[big] (15.4,3.0) -- (15.4,2.6);
+\end{tikzpicture}
+\end{document}
