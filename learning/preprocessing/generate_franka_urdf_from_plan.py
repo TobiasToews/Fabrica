@@ -226,7 +226,7 @@ def load_assembly_plan_info(plan_info_dirname):
     return plan_infos
 
 
-def generate_franka_urdf_from_plan(plan_info_dir, franka_dir):
+def generate_franka_urdf_from_plan(plan_info_dir, franka_dir, franka_z=None):
     """Generate URDF files for Franka robot with attached objects based on assembly plan info.
     """
     # Load the base URDF file for the Franka robot
@@ -240,6 +240,12 @@ def generate_franka_urdf_from_plan(plan_info_dir, franka_dir):
     with open(base_cfg_path, 'r') as f:
         base_cfg = yaml.safe_load(f)
     franka_pos, franka_euler = base_cfg['env']['franka_pos'], base_cfg['env']['franka_euler']
+    if franka_z is not None:
+        # height of the robot base in the simulation that the plan was made for; the simulation must then run with the
+        # same value (task.env.franka_pos=[x,y,z]); e.g. -0.00495 for plans of the original pipeline (robot base at the
+        # table surface), FabricaBase.yaml holds the value of the flat pipeline
+        franka_pos = [franka_pos[0], franka_pos[1], franka_z]
+        print(f'[generate_franka_urdf_from_plan] robot base z {franka_z} m (instead of FabricaBase.yaml)')
     franka_pose = np.eye(4)
     franka_pose[:3, 3] = franka_pos
     franka_pose[:3, :3] = R.from_euler('xyz', franka_euler).as_matrix()
@@ -287,8 +293,9 @@ if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument('--plan-info-dir', type=str, default='plan_info')
     parser.add_argument('--franka-dir', type=str, default='fabrica_franka')
+    parser.add_argument('--franka-z', type=float, default=None, help='robot base z in m (default: FabricaBase.yaml)')
     args = parser.parse_args()
 
-    generate_franka_urdf_from_plan(args.plan_info_dir, args.franka_dir)
+    generate_franka_urdf_from_plan(args.plan_info_dir, args.franka_dir, args.franka_z)
     print("URDF generation completed.")
 

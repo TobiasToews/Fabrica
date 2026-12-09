@@ -33,9 +33,11 @@ echo "=== Step 4/6: Generating URDF files ==="
 python learning/preprocessing/generate_urdf.py
 
 echo "=== Step 5/6: Generating Franka URDF from plan ==="
+# FRANKA_Z (m, optional): robot base z of the plan, e.g. -0.00495 for plans of the original pipeline; then also
+# run the simulation with task.env.franka_pos=[0.454,0.1975,$FRANKA_Z]
 python learning/preprocessing/generate_franka_urdf_from_plan.py \
     --plan-info-dir plan_info \
-    --franka-dir fabrica_franka
+    --franka-dir fabrica_franka ${FRANKA_Z:+--franka-z "$FRANKA_Z"}
 
 echo "=== Step 6/6: Generating YAML file ==="
 python learning/preprocessing/generate_yaml.py

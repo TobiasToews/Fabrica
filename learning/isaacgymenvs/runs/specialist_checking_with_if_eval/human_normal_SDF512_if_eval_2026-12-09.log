@@ -1,5 +1,5 @@
-# 2026-12-09T13:00:27+01:00 commit 21e3c65 + uncommitted: FabricaEnv.yaml only human_normal, train.py strips the torch.compile prefix; Isaac inputs from logs/old_exp_human_normal (prepare_isaac.sh), SDF 512; franka_pos from FabricaBase.yaml (-0.04195)
-# python train.py task=FabricaFixPlugTaskAssemble task.env.assemblies=["human_normal"] task.env.numEnvs=1024 max_iterations=1 headless=True test=True task.env.if_eval=True task.env.franka_friction=1 checkpoint="runs/_own_assemblies/exp_human_normal_16-22-20-04/nn/exp_human_normal.pth"
+# 2026-12-09T13:34:31+01:00 commit 05b65b7 + uncommitted: FabricaEnv.yaml only human_normal; plan of 2026-09-11 (git d0a30fb:logs/exp_human_normal, copied to logs/sep11_exp_human_normal), Isaac inputs with FRANKA_Z=-0.00495 bash learning/preprocessing/prepare_isaac.sh sep11_exp_human_normal (Franka URDFs equal those of d0a30fb up to rounding), SDF 512
+# python train.py task=FabricaFixPlugTaskAssemble task.env.assemblies=["human_normal"] task.env.numEnvs=1024 max_iterations=1 headless=True test=True task.env.if_eval=True task.env.franka_friction=1 checkpoint="runs/_own_assemblies/exp_human_normal_16-22-20-04/nn/exp_human_normal.pth" "task.env.franka_pos=[0.454,0.1975,-0.00495]"
 train.py:70: Hydra14MigrationWarning: 
 version_base="1.1" selects Hydra 1.1 compatibility behavior.
 Hydra 1.4 will remove this compatibility behavior.
@@ -52,7 +52,7 @@ task:
     env: 
         env_spacing: 0.5
         assembly_center: [0, -0.15, 0]
-        franka_pos: [0.454, 0.1975, -0.04195]
+        franka_pos: [0.454, 0.1975, -0.00495]
         franka_euler: [0, 0, -1.559615883383144]
         franka_rest_dof_pos: [0, -0.7853981633974483, 0, -2.356194490192345, 0, 1.5707963267948966, 0.7853981633974483]
         table_height: 0.4
@@ -268,51 +268,51 @@ Physics Engine: PhysX
 Physics Device: cuda:0
 GPU Pipeline: enabled
 Using SDF cache directory '/home/panda/.isaacgym/sdf_V100'
-~!~!~! Loaded/Cooked SDF triangle mesh 0 @ 0x55a9d4da8c80, resolution=512, spacing=0.000084
+~!~!~! Loaded/Cooked SDF triangle mesh 0 @ 0x55be1475b4d0, resolution=512, spacing=0.000084
   ~!~! Bounds:  (-0.063000, -0.020000) (-0.004000, 0.034000) (0.088500, 0.118500)
   ~!~! Extents: (0.043000, 0.038000, 0.030000)
   ~!~! Resolution: (512, 453, 358)
-~!~!~! Loaded/Cooked SDF triangle mesh 1 @ 0x55a9d5a5ed20, resolution=512, spacing=0.000127
+~!~!~! Loaded/Cooked SDF triangle mesh 1 @ 0x55be14f180f0, resolution=512, spacing=0.000127
   ~!~! Bounds:  (-0.030000, 0.030000) (-0.027500, 0.032500) (0.115000, 0.180000)
   ~!~! Extents: (0.060000, 0.060000, 0.065000)
   ~!~! Resolution: (473, 473, 512)
-~!~!~! Loaded/Cooked SDF triangle mesh 2 @ 0x55a9d6311b40, resolution=512, spacing=0.000084
+~!~!~! Loaded/Cooked SDF triangle mesh 2 @ 0x55be143fd370, resolution=512, spacing=0.000084
   ~!~! Bounds:  (0.020000, 0.063000) (-0.004000, 0.034000) (0.088500, 0.118500)
   ~!~! Extents: (0.043000, 0.038000, 0.030000)
   ~!~! Resolution: (512, 453, 358)
-~!~!~! Loaded/Cooked SDF triangle mesh 3 @ 0x55a9d1ca9b30, resolution=512, spacing=0.000156
+~!~!~! Loaded/Cooked SDF triangle mesh 3 @ 0x55be111eb000, resolution=512, spacing=0.000156
   ~!~! Bounds:  (-0.040000, 0.040000) (-0.020000, 0.025000) (0.080000, 0.130000)
   ~!~! Extents: (0.080000, 0.045000, 0.050000)
   ~!~! Resolution: (512, 289, 320)
-~!~!~! Loaded/Cooked SDF triangle mesh 4 @ 0x55a9d65e9410, resolution=512, spacing=0.000156
+~!~!~! Loaded/Cooked SDF triangle mesh 4 @ 0x55be17e8ce80, resolution=512, spacing=0.000156
   ~!~! Bounds:  (0.010500, 0.034500) (-0.009500, 0.015500) (0.010000, 0.090000)
   ~!~! Extents: (0.024000, 0.025000, 0.080000)
   ~!~! Resolution: (154, 160, 512)
-~!~!~! Loaded/Cooked SDF triangle mesh 5 @ 0x55a9d91846c0, resolution=512, spacing=0.000156
+~!~!~! Loaded/Cooked SDF triangle mesh 5 @ 0x55be14525e40, resolution=512, spacing=0.000156
   ~!~! Bounds:  (-0.034500, -0.010500) (-0.009500, 0.015500) (0.010000, 0.090000)
   ~!~! Extents: (0.024000, 0.025000, 0.080000)
   ~!~! Resolution: (154, 160, 512)
-~!~!~! Loaded/Cooked SDF triangle mesh 6 @ 0x55a9d65eb570, resolution=512, spacing=0.000215
+~!~!~! Loaded/Cooked SDF triangle mesh 6 @ 0x55be14f17be0, resolution=512, spacing=0.000215
   ~!~! Bounds:  (-0.055000, 0.055000) (-0.040000, 0.040000) (0.000000, 0.040000)
   ~!~! Extents: (0.110000, 0.080000, 0.040000)
   ~!~! Resolution: (512, 373, 187)
-~!~!~! Loaded/Cooked SDF triangle mesh 7 @ 0x55a9d81f7b10, resolution=512, spacing=0.000156
+~!~!~! Loaded/Cooked SDF triangle mesh 7 @ 0x55be18274120, resolution=512, spacing=0.000156
   ~!~! Bounds:  (-0.040000, 0.040000) (-0.020000, 0.025000) (0.080000, 0.130000)
   ~!~! Extents: (0.080000, 0.045000, 0.050000)
   ~!~! Resolution: (512, 289, 320)
-~!~!~! Loaded/Cooked SDF triangle mesh 8 @ 0x55a9d682c120, resolution=512, spacing=0.000156
+~!~!~! Loaded/Cooked SDF triangle mesh 8 @ 0x55be16ed73b0, resolution=512, spacing=0.000156
   ~!~! Bounds:  (-0.040000, 0.040000) (-0.020000, 0.025000) (0.080000, 0.130000)
   ~!~! Extents: (0.080000, 0.045000, 0.050000)
   ~!~! Resolution: (512, 289, 320)
-~!~!~! Loaded/Cooked SDF triangle mesh 9 @ 0x55a9d545a040, resolution=512, spacing=0.000156
+~!~!~! Loaded/Cooked SDF triangle mesh 9 @ 0x55be1440e2f0, resolution=512, spacing=0.000156
   ~!~! Bounds:  (-0.034500, -0.010500) (-0.009500, 0.015500) (0.010000, 0.090000)
   ~!~! Extents: (0.024000, 0.025000, 0.080000)
   ~!~! Resolution: (154, 160, 512)
-~!~!~! Loaded/Cooked SDF triangle mesh 10 @ 0x55a9da392330, resolution=512, spacing=0.000215
+~!~!~! Loaded/Cooked SDF triangle mesh 10 @ 0x55be16778a60, resolution=512, spacing=0.000215
   ~!~! Bounds:  (-0.055000, 0.055000) (-0.040000, 0.040000) (0.000000, 0.040000)
   ~!~! Extents: (0.110000, 0.080000, 0.040000)
   ~!~! Resolution: (512, 373, 187)
-~!~!~! Loaded/Cooked SDF triangle mesh 11 @ 0x55a9da25e7f0, resolution=512, spacing=0.000215
+~!~!~! Loaded/Cooked SDF triangle mesh 11 @ 0x55be143dfea0, resolution=512, spacing=0.000215
   ~!~! Bounds:  (-0.055000, 0.055000) (-0.040000, 0.040000) (0.000000, 0.040000)
   ~!~! Extents: (0.110000, 0.080000, 0.040000)
   ~!~! Resolution: (512, 373, 187)
@@ -342,8 +342,8 @@ RunningMeanStd:  (1,)
 RunningMeanStd:  (3,)
 => loading checkpoint '/home/panda/tobi/Fabrica/learning/isaacgymenvs/runs/_own_assemblies/exp_human_normal_16-22-20-04/nn/exp_human_normal.pth'
 => removed the '_orig_mod.' prefix (torch.compile) from the model weights
-Insertion Success: 0.8828125 | Keypoint Reward: -2.2560553550720215 | Keypoint Dist: 0.002256055362522602 | Deviation: 0.107421875
-reward: -567.70 steps: 127.0
--581321.1875
-av reward: -567.6964721679688 av steps: 127.0
+Insertion Success: 0.5986328125 | Keypoint Reward: -12.10293197631836 | Keypoint Dist: 0.02371053770184517 | Deviation: 0.8095703125
+reward: -1877.32 steps: 127.0
+-1922379.5
+av reward: -1877.32373046875 av steps: 127.0
 # exit 0

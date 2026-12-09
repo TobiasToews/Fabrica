@@ -235,13 +235,13 @@
   <joint name="panda_finger_joint1" type="fixed">
     <parent link="panda_hand"/>
     <child link="panda_leftfinger"/>
-    <origin xyz="0.0 0.013354658600971394 0.0584" rpy="0.0 0.0 0.0"/>
+    <origin xyz="0.0 0.013327574934409545 0.0584" rpy="0.0 0.0 0.0"/>
 </joint>
 
   <joint name="panda_finger_joint2" type="fixed">
     <parent link="panda_hand"/>
     <child link="panda_rightfinger"/>
-    <origin xyz="0.0 -0.013354658600971394 0.0584" rpy="0.0 0.0 0.0"/>
+    <origin xyz="0.0 -0.013327574934409545 0.0584" rpy="0.0 0.0 0.0"/>
 </joint>
   
   <link name="panda_leftfinger">
@@ -337,7 +337,7 @@
     <joint name="2_joint" type="fixed">
         <parent link="panda_hand"/>
         <child link="2"/>
-        <origin xyz="0.05531487999040495 0.009941192621718803 0.15186617527467353" rpy="2.9425421788314985 1.2697909532281635 0.03668959866382259" />
+        <origin xyz="0.056503956959191665 0.009968276288686989 0.15378948231740697" rpy="2.9390511057761404 1.2387837610044108 0.033371535826909694" />
     </joint>
     
 </robot>
