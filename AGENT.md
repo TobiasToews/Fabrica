@@ -117,6 +117,7 @@ ruff check && ruff format --check          # style of the files listed in ruff.t
 | File | Content |
 |---|---|
 | [CONTEXT.md](CONTEXT.md) | state of the work, history, open decisions |
+| [TODO.md](TODO.md) | open work on the pipeline |
 | [FLAT_PIPELINE.md](FLAT_PIPELINE.md) | the flat pipeline: use, stages, grasps, checks, limits |
 | [FLAT_VS_ORIGINAL.md](FLAT_VS_ORIGINAL.md) | differences to the original planner (German) |
 | [assembly_runs/](assembly_runs/README.md) | dated run notes: batches on all assemblies, position tests, per-assembly files |

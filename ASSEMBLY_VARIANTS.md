@@ -36,8 +36,8 @@ Options for `select_variant.py`:
 ```bash
 conda activate isaacgym
 bash ./learning/preprocessing/prepare_isaac.sh exp_socket_set_small_var
-# lower the SDF resolution of the variant URDFs (512 -> 384), otherwise the 8 GB GPU runs out of memory
-sed -i 's/<sdf resolution="512"\/>/<sdf resolution="384"\/>/' learning/assets/fabrica/urdf/fabrica/*__v*/*.urdf learning/assets/fabrica/urdf/fabrica_franka/*__v*_*.urdf
+# lower the learningresolution of the variant URDFs (512 -> 384), otherwise the 8 GB GPU runs out of memory
+sed -i 's/<learningresolution="512"\/>/<learningresolution="384"\/>/' learning/assets/fabrica/urdf/fabrica/*__v*/*.urdf learning/assets/fabrica/urdf/fabrica_franka/*__v*_*.urdf
 cd learning/isaacgymenvs
 python train.py task=FabricaFixPlugTaskAssemble "task.env.assemblies=[socket_set_small__v0,socket_set_small__v1,socket_set_small__v2,socket_set_small__v3,socket_set_small__v4]" experiment=exp_socket_set_small_var task.env.numEnvs=1024 max_iterations=1500 headless=True task.env.franka_friction=1
 ```

@@ -128,6 +128,9 @@ def failure_cause(task, carrying, last_failure, blocked_by_carried_part, violati
     insertion  no straight move to the insertion start because of the carried part itself (too close to the table or to the
                assembly on its way there): where the part is on that move does not depend on the grasp
     grasp      everything else: the arm or the gripper is what does not fit
+    TODO (TODO.md, "Approach to the insertion start"): parts inserted lower than ZONE_PART_TABLE_CLEARANCE above the table
+    or closer than ASSEMBLY_CLEARANCE to the assembly always end here; choose grasp and path so that the gripper stays
+    clear of table and assembly and let the carried part come as close as its insertion needs.
     '''
     if last_failure == 'goal' and task == 'switch': return CAUSE_SPOT
     if last_failure == 'start' and task == 'transport' and carrying: return CAUSE_SPOT
