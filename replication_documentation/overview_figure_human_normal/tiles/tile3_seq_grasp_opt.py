@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                '..', 'overview_tools'))
+                                '..', '..', 'overview_tools'))
 
 import matplotlib  # noqa: E402
 matplotlib.use('Agg')
@@ -26,7 +26,7 @@ from silhouette import (BG_GRAY, BLUE_EDGE, BLUE_FILL, CYAN, draw_poly,  # noqa:
                         gripper, load_parts, silhouette, view_matrix)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CROP = os.path.join(HERE, '..', 'overview_figure', 'fabrica_crops',
+CROP = os.path.join(HERE, '..', '..', 'overview_figure', 'fabrica_crops',
                     'seq_grasp_opt.png')
 BASE, DONE, NEXT = 0, (1, 2, 3, 4), 5
 LIFT = 2.5  # cm, arm 5 drawn this far out along its direction

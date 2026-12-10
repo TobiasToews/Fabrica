@@ -1,7 +1,7 @@
 % Draft of the system overview figure, human_normal version: part
 % meshes, tiles 1-5 show human_normal (tile 1 from
 % ../overview_tools/tile1_levels.py, tiles 2 and 3 from the scripts in
-% this folder, part meshes and tile 5 rendered with
+% tiles/, part meshes and tile 5 rendered with
 % ../overview_tools/render_parts_icon.py and render_motion_tile.py,
 % tile 4 from logs/v0.3_exp_human_normal_flat_run1/human_normal/fixture/
 % pickup_template.pdf); layout as ../overview_figure/overview_draft.tex.
@@ -12,9 +12,13 @@
 % Images:
 %   fabrica_crops/*.png  cut 1:1 from paper.pdf, Fig. 2 (600 dpi);
 %                        cite as "adapted from Tian et al."
+%   tiles/tile*.{pdf,py} planning tiles 1-3 and the scripts for tiles 2, 3
 %   own/*.png            own material (human_normal parts, pickup template,
-%                        Blender render)
-%   TODO boxes           still missing (real-robot photos, own data)
+%                        Blender render, Isaac Gym training)
+%   own/real_robot_execution/, own/camera_frames/  real-robot photos and
+%                        front/wrist camera frames (640x480)
+%   raw/                 uncropped sources (own/isaac_training.png is
+%                        raw/human_training.png cut to (300,345,1750,888) px)
 \documentclass[tikz,border=2pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
@@ -90,17 +94,17 @@
   % ---------------------------------------------------------------
   % planning, top row: 1:1 from Fabrica
   \node (p1) at (5.0,6.75)
-    {\includegraphics[width=2.75cm]{tile1_precedence.pdf}};
+    {\includegraphics[width=2.75cm]{tiles/tile1_precedence.pdf}};
   \node[lab] at (5.0,5.6) {1. Precedence\\Planning};
   \node[sec, anchor=north] at (5.0,5.0) {(Sec.~X.1)};
 
   \node (p2) at (7.75,6.75)
-    {\includegraphics[height=2.3cm]{tile2_grasp_filtering.pdf}};
+    {\includegraphics[height=2.3cm]{tiles/tile2_grasp_filtering.pdf}};
   \node[lab] at (7.75,5.6) {2. Grasp\\Filtering};
   \node[sec, anchor=north] at (7.75,5.0) {(Sec.~X.2)};
 
   \node (p3) at (10.75,6.75)
-    {\includegraphics[height=2.05cm]{tile3_seq_grasp_opt.pdf}};
+    {\includegraphics[height=2.05cm]{tiles/tile3_seq_grasp_opt.pdf}};
   \node[lab] at (10.75,5.6) {3. Sequence-Grasp\\Optimization};
   \node[sec, anchor=north] at (10.75,5.0) {(Sec.~X.3)};
 
@@ -125,22 +129,31 @@
       (10.75,4.62);
 
   % ---------------------------------------------------------------
-  % policy learning: 1:1 from Fabrica
-  \node[todo, minimum width=4.4cm, minimum height=1.8cm] at (15.4,6.85)
-    {TODO screenshot: Isaac Gym,\\human\_normal training};
+  % policy learning: Isaac Gym viewer, human_normal training
+  \node[inner sep=0pt] at (15.4,6.85)
+    {\includegraphics[width=4.4cm, height=1.65cm]{own/isaac_training.png}};
 
-  % real robot: photos still missing
-  \foreach \x/\y/\t in {14.25/4.45/pick from template,
-                        16.55/4.45/insert,
-                        14.25/3.6/human holds the base,
-                        16.55/3.6/finished figure} {
-    \node[todo, minimum width=2.15cm, minimum height=0.72cm]
-      at (\x,\y) {TODO photo:\\\t};
+  % real robot: own photos (640x480), one row in execution order
+  \foreach \i/\f/\t in {0/pick/pick from template,
+                        1/insert/insert,
+                        2/human_hold/human holds,
+                        3/finshed/finished figure} {
+    \node[inner sep=0pt] (rr\i) at (13.675+\i*1.15,4.35)
+      {\includegraphics[width=1.1cm]{own/real_robot_execution/\f.png}};
+    \node[lab, font=\sffamily\tiny\bfseries, text width=1.15cm]
+      at (rr\i.south) [yshift=-1pt] {\t};
   }
 
   % data generation
-  \node[todo, minimum width=1.3cm, minimum height=0.9cm] (cam)
-    at (13.85,1.45) {TODO\\camera\\frame};
+  % camera frames: front and wrist camera (640x480)
+  \node[inner sep=0pt] (camf) at (13.85,1.72)
+    {\includegraphics[height=0.6cm]{own/camera_frames/front_camera.png}};
+  \node[inner sep=0pt] (camw) at (13.85,1.07)
+    {\includegraphics[height=0.6cm]{own/camera_frames/wrist_camera.png}};
+  \node[tag, anchor=north west, font=\sffamily\fontsize{4}{4}\selectfont\bfseries]
+    at (camf.north west) {front};
+  \node[tag, anchor=north west, font=\sffamily\fontsize{4}{4}\selectfont\bfseries]
+    at (camw.north west) {wrist};
   \node[draw=TUMGrayDark, fill=white, rounded corners=2pt,
         minimum width=1.3cm, minimum height=0.9cm, align=center,
         font=\sffamily\tiny] (st) at (15.35,1.45)
@@ -151,8 +164,8 @@
     {LeRobot\\episodes};
   \draw[-{Stealth[length=1.5mm]}, TUMGrayDark] (st) -- (ep);
   \node[draw=gray, dashed, text=gray, rounded corners=2pt,
-        font=\sffamily\tiny, minimum width=3.0cm] (vla) at (15.9,0.45)
-    {VLA training (future work)};
+        font=\sffamily\tiny, align=center, minimum width=3.0cm] (vla) at (15.9,0.42)
+    {VLA training or Agentic Assembly\\Learning (future work)};
   \draw[-{Stealth[length=1.5mm]}, gray, dashed] (ep.south) -- (ep.south |- vla.north);
 
   % ---------------------------------------------------------------
